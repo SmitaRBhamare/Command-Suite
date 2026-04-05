@@ -1,0 +1,34 @@
+#include<stdio.h>
+#include<unistd.h>
+#include<sys/utsname.h>
+
+// ./unamex
+// argv[0]
+// argc = 1
+
+/*
+  Call the system call uname
+  Print the information from utsname structure
+*/
+
+#define MAX_BUFFER_SIZE 1024
+
+int main()
+{
+  struct utsname obj;
+  int iRet = 0;
+
+  iRet = uname(&obj);
+
+  if(iRet == -1)
+  {
+    printf("Error: Unable to fetch system information\n");
+    return -1;
+  }
+
+  printf("Operating system name : %s\n", obj.sysname);
+  printf("Node name : %s\n", obj.nodename);
+  printf("Operating system version : %s\n", obj.release);
+
+  return 0;
+}
